@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CSCG 2026 — Write-ups · Kian Majidian</title>
+<meta name="description" content="Capture-the-Flag Write-ups aus der Cyber Security Challenge Germany 2026. Web, Forensics und Misc Challenges, Schritt für Schritt dokumentiert.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="scanlines" aria-hidden="true"></div>
+
+<nav class="sidebar">
+  <div class="brand">
+    <div class="brand-mark">CSCG</div>
+    <div class="brand-year">2026</div>
+  </div>
+  <div class="nav-meta">
+    <span class="nav-label">Documentation</span>
+    <span class="nav-dates">01.04 — 26.05.26</span>
+  </div>
+  <ul class="nav-list">
+    <li><a href="#intro" class="nav-link" data-target="intro"><span class="nav-idx">00</span> Übersicht</a></li>
+    <li><a href="#sanity" class="nav-link" data-target="sanity"><span class="nav-idx">01</span> Sanity Check</a></li>
+    <li><a href="#web1" class="nav-link" data-target="web1"><span class="nav-idx">02</span> Intro to Web 1</a></li>
+    <li><a href="#forensics2" class="nav-link" data-target="forensics2"><span class="nav-idx">03</span> Forensics 2</a></li>
+    <li><a href="#forensics3" class="nav-link" data-target="forensics3"><span class="nav-idx">04</span> Forensics 3</a></li>
+  </ul>
+  <div class="nav-foot">
+    <span>Kian Majidian · Q1</span>
+    <span>Graf-Engelbert-Gymnasium Bochum</span>
+  </div>
+</nav>
+
+<main>
+
+  <!-- HERO -->
+  <header class="hero" id="intro">
+    <div class="hero-grid" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">Cyber Security Challenge Germany</div>
+      <h1 class="hero-title">
+        <span class="prompt">$</span> capture<span class="blink">_</span>the_flag
+      </h1>
+      <p class="hero-lead">
+        Vier Challenges aus der CSCG 2026, vom ersten Hex-Dump bis zur extrahierten Flag.
+        Jeder Write-up dokumentiert den Weg: was ich gesehen habe, was ich probiert habe und
+        warum es funktioniert hat.
+      </p>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num">4</span><span class="stat-lab">Challenges gelöst</span></div>
+        <div class="stat"><span class="stat-num">3</span><span class="stat-lab">Kategorien</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-lab">Flags gefunden</span></div>
+      </div>
+      <div class="hero-flagfmt">
+        <span class="fmt-label">Flag-Format</span>
+        <code>CSCG{ ... }</code>
+      </div>
+    </div>
+  </header>
+
+  <!-- SANITY -->
+  <section class="challenge" id="sanity">
+    <div class="ch-head">
+      <div class="ch-num">01</div>
+      <div class="ch-titles">
+        <h2>Sanity Check</h2>
+        <div class="ch-tags">
+          <span class="tag tag-cat">Misc</span>
+          <span class="tag tag-diff">Intro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-body">
+      <h3>Challenge</h3>
+      <p>
+        Die erste und wichtigste Aufgabe jedes CTF: die Sanity-Check-Flag. Kein Binary,
+        kein Exploit, keine Chiffre. Nur die Regeln lesen.
+      </p>
+
+      <h3>Lösung</h3>
+      <p>
+        Der Ansatz war geradlinig: RTM, also Read-The-Manual. Die Flag versteckt sich ganz
+        unten auf der CSCG-2026-Regelseite, direkt nach dem Satz
+        <em>„Für das Lesen der ganzen Regeln hast du dir eine Flag verdient"</em>.
+      </p>
+
+      <div class="terminal">
+        <div class="term-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="term-title">rules.cscg.live</span></div>
+        <div class="term-body">
+          <p class="dim">Da Deutschland dieses Jahr die European Cybersecurity Challenge austrägt, wird es dieses Jahr kein Vorort-Finale geben.</p>
+          <p class="dim">Für das Lesen der ganzen Regeln hast du dir eine Flag verdient: <span class="hl">CSCG{h3r3_is_a_r3w4rd_f0r_y0ur_tr0ubl3s}</span> . Und am wichtigsten: Viel Spaß!</p>
+        </div>
+      </div>
+
+      <div class="flag">
+        <span class="flag-label">FLAG</span>
+        <code>CSCG{h3r3_is_a_r3w4rd_f0r_y0ur_tr0ubl3s}</code>
+        <button class="copy" data-flag="CSCG{h3r3_is_a_r3w4rd_f0r_y0ur_tr0ubl3s}">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WEB 1 -->
+  <section class="challenge" id="web1">
+    <div class="ch-head">
+      <div class="ch-num">02</div>
+      <div class="ch-titles">
+        <h2>Intro to Web 1</h2>
+        <div class="ch-tags">
+          <span class="tag tag-cat">Web</span>
+          <span class="tag tag-diff">Intro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-body">
+      <p class="ch-intro">
+        Die Flag ist in drei Teile zerlegt, jeder Teil steckt an einer anderen Stelle der
+        Seite, die der Browser normalerweise nicht anzeigt.
+      </p>
+
+      <div class="step">
+        <span class="step-tag">Teil 1 · HTML-Kommentar</span>
+        <p>
+          Die Seite deutet an, dass im Quelltext mehr steht als gerendert wird. Über
+          Rechtsklick und „View Page Source", dann <code class="inline">Ctrl+F</code> nach
+          <code class="inline">CSCG</code>, taucht ein versteckter Kommentar auf.
+        </p>
+        <div class="extract">extrahiert &rarr; <code>CSCG{access_granted_</code></div>
+      </div>
+
+      <div class="step">
+        <span class="step-tag">Teil 2 · JavaScript-Timer-Bypass</span>
+        <p>
+          Ein Countdown behauptet, die Flag erscheine erst nach 10000 Sekunden. In den
+          DevTools (<code class="inline">F12</code>) liegt im Quelltext die Funktion
+          <code class="inline">showFlag()</code>. Die gesamte Logik läuft clientseitig, der
+          Timer ist rein kosmetisch und lässt sich umgehen, indem man die Funktion direkt in
+          der Konsole aufruft.
+        </p>
+        <div class="codeblock"><pre><span class="c-prompt">&gt;</span> showFlag()
+<span class="c-out">Here's the second part of your flag: e7e768b0</span></pre></div>
+        <div class="extract">extrahiert &rarr; <code>e7e768b0</code></div>
+      </div>
+
+      <div class="step">
+        <span class="step-tag">Teil 3 · HTTP-Response-Header</span>
+        <p>
+          Mit ZAP als Proxy lässt sich der rohe HTTP-Verkehr inspizieren. Nach dem Neuladen
+          zeigt der History-Tab die Antwort, und in den Response-Headern steckt ein
+          nicht-standardisierter Header, den der Server injiziert.
+        </p>
+        <div class="codeblock"><pre><span class="c-key">flagpart3:</span> _to_the_next_level}</pre></div>
+        <div class="extract">extrahiert &rarr; <code>_to_the_next_level}</code></div>
+      </div>
+
+      <div class="assemble">
+        <span class="asm-label">zusammengesetzt</span>
+        <div class="asm-parts">
+          <span>CSCG{access_granted_</span><span class="asm-join">+</span><span>e7e768b0</span><span class="asm-join">+</span><span>_to_the_next_level}</span>
+        </div>
+      </div>
+
+      <div class="flag">
+        <span class="flag-label">FLAG</span>
+        <code>CSCG{access_granted_e7e768b0_to_the_next_level}</code>
+        <button class="copy" data-flag="CSCG{access_granted_e7e768b0_to_the_next_level}">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORENSICS 2 -->
+  <section class="challenge" id="forensics2">
+    <div class="ch-head">
+      <div class="ch-num">03</div>
+      <div class="ch-titles">
+        <h2>Intro to Forensics 2</h2>
+        <div class="ch-tags">
+          <span class="tag tag-cat">Forensics / Network</span>
+          <span class="tag tag-diff">Intro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-body">
+      <blockquote>„We were able to capture a hidden service. Could you recover the secret order?"</blockquote>
+      <p>
+        Die Challenge liefert eine einzelne <code class="inline">.pcapng</code> Datei mit
+        aufgezeichnetem Netzwerkverkehr. Gesucht ist eine versteckte „secret order".
+      </p>
+
+      <h3>Erste Inspektion</h3>
+      <p>Ich öffne die Datei mit tshark für einen groben Überblick:</p>
+      <div class="codeblock"><pre><span class="c-prompt">$</span> tshark -r intro-forensics-2.pcapng</pre></div>
+      <p>Zwei sehr unterschiedliche Kommunikationsmuster fallen sofort auf:</p>
+
+      <div class="twocol">
+        <div class="col">
+          <span class="col-tag">Muster 1 · Cover-Traffic</span>
+          <p>HTTP-Requests an YouTube, die sich zyklisch wiederholen. Normaler Web-Verkehr, der den eigentlichen Kanal maskieren soll.</p>
+          <div class="codeblock small"><pre>GET /watch?v=lb0dBVWozRo
+GET /watch?v=f8OHybVhQwc
+GET /watch?v=OmEpkztK5Lw
+...</pre></div>
+        </div>
+        <div class="col">
+          <span class="col-tag">Muster 2 · Kurze TCP-Verbindungen</span>
+          <p>Zwischen den YouTube-Requests tauchen kurze TCP-Verbindungen zu <code class="inline">45.142.177.160</code> auf, jede auf einem anderen Port: SYN, SYN-ACK, kurzer Austausch, FIN.</p>
+        </div>
+      </div>
+
+      <h3>Die verdächtigen Verbindungen</h3>
+      <p>Ich isoliere den Verkehr und gebe die Payloads aus. Jede Verbindung folgt exakt der gleichen Sequenz:</p>
+      <ul class="bullets">
+        <li>Client sendet 19 Bytes: <code class="inline">7c3c7c5c7c303c...0a</code>, als ASCII <code class="inline">|&lt;|\|0&lt;|&lt;...</code></li>
+        <li>Server antwortet mit 4 Bytes: <code class="inline">01030307</code></li>
+        <li>Verbindung wird beendet</li>
+      </ul>
+      <p>
+        Payload und Antwort sind über alle 16 Verbindungen identisch. Die eigentliche
+        Information kann also nicht im Payload stecken. An diesem Punkt habe ich mit Claude
+        diskutiert, welche anderen Felder im TCP-Header als versteckter Kanal taugen. Der
+        Hinweis: der <strong>Ziel-Port selbst</strong> kann als Covert Channel dienen, eng
+        verwandt mit Port-Knocking.
+      </p>
+
+      <h3>Der Covert Channel: Daten im Ziel-Port</h3>
+      <p>Ich extrahiere aus jedem SYN-Paket nur den Ziel-Port. 16 Verbindungen, 16 verschiedene Ports, die Reihenfolge trägt die Nachricht:</p>
+      <div class="codeblock"><pre>Frame   3 &rarr; 17235     Frame  94 &rarr; 28526
+Frame  16 &rarr; 17223     Frame 107 &rarr; 24424
+Frame  29 &rarr; 31595     Frame 120 &rarr; 25953
+Frame  42 &rarr; 28208     Frame 133 &rarr; 30309
+Frame  55 &rarr; 25451     Frame 146 &rarr; 28275
+Frame  68 &rarr; 26990     Frame 159 &rarr; 24420
+Frame  81 &rarr; 26463     Frame 172 &rarr; 12336
+                          Frame 185 &rarr; 12402
+                          Frame 198 &rarr; 32010</pre></div>
+
+      <h3>Ports dekodieren</h3>
+      <p>
+        Ein TCP-Port ist eine 16-Bit-Zahl, also zwei ASCII-Bytes: High-Byte und Low-Byte
+        je ein Zeichen. Ein kurzes Python-Skript löst das auf:
+      </p>
+      <div class="codeblock"><pre><span class="c-kw">for</span> p <span class="c-kw">in</span> ports:
+    high = (p &gt;&gt; <span class="c-num">8</span>) &amp; <span class="c-num">0xFF</span>
+    low  = p &amp; <span class="c-num">0xFF</span>
+    <span class="c-fn">print</span>(<span class="c-str">f"{chr(high)}{chr(low)}"</span>, end=<span class="c-str">""</span>)
+
+<span class="c-out"># 0x4353='C''S'  0x4347='C''G'  0x7B6B='{''k' ...</span>
+<span class="c-out"># &rarr; CSCG{kn0cking_on_heavens_d000r}</span></pre></div>
+
+      <div class="flag">
+        <span class="flag-label">FLAG</span>
+        <code>CSCG{kn0cking_on_heavens_d000r}</code>
+        <button class="copy" data-flag="CSCG{kn0cking_on_heavens_d000r}">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- FORENSICS 3 -->
+  <section class="challenge" id="forensics3">
+    <div class="ch-head">
+      <div class="ch-num">04</div>
+      <div class="ch-titles">
+        <h2>Intro to Forensics 3</h2>
+        <div class="ch-tags">
+          <span class="tag tag-cat">Forensics</span>
+          <span class="tag tag-diff">Intro</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ch-body">
+      <blockquote>Ransomware Image Recovery. Eine Datei ohne Endung muss wiederhergestellt werden.</blockquote>
+
+      <h3>Erster Blick</h3>
+      <p>
+        Die Datei hat keine Endung. <code class="inline">file</code> liefert nur
+        <code class="inline">data</code>. Die Magic Bytes via <code class="inline">od</code>
+        verraten aber mehr:
+      </p>
+      <div class="codeblock"><pre>89 50 4e 47 0d 0a 1a 0a   <span class="c-out"># PNG-Signatur</span></pre></div>
+      <p>Es ist also ein PNG, aber etwas ist kaputt.</p>
+
+      <h3>Chunk-Analyse</h3>
+      <p>Ein gültiges PNG hat nach der Signatur die Reihenfolge <code class="inline">IHDR &rarr; … &rarr; IDAT &rarr; IEND</code>. Hier ist alles durcheinander:</p>
+      <div class="codeblock"><pre>offset      8: IDAT  len=32768
+offset  360580: bKGD  len=6
+offset  426158: IHDR  len=13   <span class="c-out"># IHDR mitten in der Datei</span>
+offset  491743: IEND  len=0
+offset  491755: IDAT  len=32768 <span class="c-out"># IDAT nach IEND</span></pre></div>
+      <p>Alle 27 Chunks sind komplett gemischt. Kein Decoder kann das öffnen.</p>
+
+      <h3>Die entscheidende Beobachtung</h3>
+      <p>
+        Alle CRCs sind ungültig, doch ihre Werte sind auffällig: sie zählen einfach hoch.
+        Die CRC-Felder enthalten die <strong>ursprünglichen Positions-Indizes</strong> der
+        Chunks, 0 bis 26. Die Ransomware hat die Chunks gemischt und die korrekte Reihenfolge
+        als Schlüssel in den CRC-Feldern gespeichert.
+      </p>
+      <div class="codeblock"><pre>IHDR crc = 0x00000000   (0)
+cHRM crc = 0x00000001   (1)
+bKGD crc = 0x00000002   (2)
+IDAT crc = 0x00000003   (3)
+...
+IEND crc = 0x0000001a   (26)</pre></div>
+
+      <h3>Recovery</h3>
+      <p>
+        Ein Skript sortiert alle Chunks nach ihrem gespeicherten Index und baut die Datei
+        mit gültigen CRCs neu auf:
+      </p>
+      <div class="codeblock"><pre><span class="c-kw">import</span> zlib, struct
+
+<span class="c-kw">def</span> <span class="c-fn">make_chunk</span>(t, d):
+    length = struct.pack(<span class="c-str">'&gt;I'</span>, <span class="c-fn">len</span>(d))
+    crc = zlib.crc32(t + d) &amp; <span class="c-num">0xffffffff</span>
+    <span class="c-kw">return</span> length + t + d + struct.pack(<span class="c-str">'&gt;I'</span>, crc)
+
+chunks = read_chunks(data)
+ordered = <span class="c-fn">sorted</span>(chunks, key=<span class="c-kw">lambda</span> c: c[<span class="c-str">'index'</span>])
+
+out = <span class="c-fn">bytearray</span>(PNG_SIG)
+<span class="c-kw">for</span> c <span class="c-kw">in</span> ordered:
+    out += make_chunk(c[<span class="c-str">'type'</span>], c[<span class="c-str">'data'</span>])</pre></div>
+
+      <h3>Verifikation</h3>
+      <p>PIL bestätigt: das wiederhergestellte PNG ist gültig (1920 × 1080, RGB) und zeigt einen Kerbal mit Flagge.</p>
+
+      <figure class="reveal-img">
+        <img src="public/kerbal-flag.png" alt="Wiederhergestelltes PNG: ein Kerbal-Astronaut auf einem Mond mit einer Flagge, auf der die CTF-Flag steht.">
+        <figcaption>recovered.png — Kerbal Space Program</figcaption>
+      </figure>
+
+      <div class="flag">
+        <span class="flag-label">FLAG</span>
+        <code>CSCG{space_space_spaaaace_space!!!}</code>
+        <button class="copy" data-flag="CSCG{space_space_spaaaace_space!!!}">copy</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-foot">
+    <div class="foot-row">
+      <span class="foot-mark">CSCG{2026}</span>
+      <span>Kian Majidian · Q1 · Graf-Engelbert-Gymnasium Bochum</span>
+    </div>
+    <p class="foot-note">
+      Die Cyber Security Challenge Germany ist ein nationaler Capture-the-Flag-Wettbewerb.
+      Teilnehmende lösen technische Security-Aufgaben und finden versteckte Flags im Format
+      CSCG{ ... }. Kategorien reichen von Web und Forensics über Crypto bis Reverse Engineering.
+    </p>
+  </footer>
+
+</main>
+
+<script src="main.js"></script>
+</body>
+</html>
